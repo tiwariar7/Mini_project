@@ -4,6 +4,15 @@ PAGE_TITLE = "AI Travel Agent"
 PAGE_ICON = " "
 LAYOUT = "wide"
 
+# --- Data Settings ---
+DATA_PATH = "data/hotels.csv"
+DB_PATH = "data/hotels.db"
+FAISS_INDEX_PATH = "data/hotel_vectors.faiss"
+SAMPLE_SIZE = 10_000
+RANDOM_SEED = 42
+MODEL_NAME = "all-MiniLM-L6-v2"
+DESCRIPTION_TRUNCATE_LENGTH = 400
+
 CUSTOM_CSS = """
 <style>
     /* Neon Green & Deep Black Theme */

@@ -32,9 +32,31 @@ class SearchParameters(BaseModel):
     filters_applied: SearchFilters
 
 
+class Explainability(BaseModel):
+    """Explainability layer output."""
+    extracted_locations: list[str] = Field(default_factory=list, description="Locations explicitly extracted from query.")
+    extracted_rating: float = Field(0.0, description="Minimum rating explicitly extracted from query.")
+    positive_constraints: list[str] = Field(default_factory=list, description="Positive mandatory features extracted (e.g., 'pool', 'pet').")
+    negative_constraints: list[str] = Field(default_factory=list, description="Negative keywords extracted (e.g., 'no pets' -> 'pets').")
+    semantic_intent: str = Field("", description="The clean query used for vector search.")
+    rejected_candidates: list[dict] = Field(default_factory=list, description="List of hotels rejected and why (e.g., failed negative constraint).")
+    execution_time_ms: float = Field(0.0, description="Time taken to execute the search pipeline.")
+
+
 class SearchResponse(BaseModel):
     """Top-level response envelope."""
     status: str = "success"
     search_parameters: SearchParameters
+    explainability: Explainability
     results: list[dict]
     result_count: int = Field(0, description="Number of results returned")
+
+class IngestRequest(BaseModel):
+    """Request to ingest a new hotel."""
+    HotelName: str
+    cityName: str
+    countyName: str
+    HotelRating: str
+    HotelFacilities: str
+    Description: str
+

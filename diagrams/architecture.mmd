@@ -1,0 +1,41 @@
+graph TD
+    subgraph Frontend [Streamlit UI Client]
+        A[User Input/Query] --> B[Search Interface]
+        B --> C[Hybrid Search API Caller]
+        C -->|REST HTTP POST| D[FastAPI Backend]
+    end
+
+    subgraph Backend [FastAPI Server]
+        D --> E[Query Parser]
+        E -->|Extract Locations & Constraints| F[Semantic Intent Extractor]
+        F --> G[SentenceTransformer Encoder]
+        
+        G -->|384-dim Vector| H[FAISS Vector Index]
+        H -->|L2 Nearest Neighbors| I[Candidate Retrieval]
+        
+        I --> J[Constraint Engine]
+        J -->|Match/Filter| K[Scoring & Ranking]
+        K --> L[Explainability Builder]
+        L --> M[JSON Response]
+    end
+
+    subgraph Data Layer [Persistence Layer]
+        N[(SQLite Database)]
+        O[(FAISS Index File)]
+    end
+
+    M -->|REST JSON Response| C
+    C --> P[Results & Explainability Display]
+    
+    H -.->|Loads| O
+    I -.->|Fetches Metadata| N
+    
+    classDef ui fill:#4facfe,stroke:#00f2fe,stroke-width:2px;
+    classDef api fill:#43e97b,stroke:#38f9d7,stroke-width:2px;
+    classDef ml fill:#fa709a,stroke:#fee140,stroke-width:2px;
+    classDef db fill:#f6d365,stroke:#fda085,stroke-width:2px;
+
+    class A,B,C,P ui;
+    class D,E,M api;
+    class F,G,H,I,J,K,L ml;
+    class N,O db;

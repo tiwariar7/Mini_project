@@ -1,0 +1,18 @@
+erDiagram
+    HOTEL {
+        string HotelName
+        string Description
+        string HotelFacilities
+        string cityName
+        string countyName
+        string Address
+        float HotelRating
+        string Search_Text
+    }
+    
+    FAISS_INDEX {
+        int index_id
+        vector embedding_384d
+    }
+
+    HOTEL ||--|| FAISS_INDEX : "represented by"

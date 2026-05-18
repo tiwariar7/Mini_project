@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&display=swap');
+
+body {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12pt;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+    padding: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Times New Roman', Times, serif;
+    font-weight: bold;
+    color: #000;
+}
+
+h1, h2, h3 {
+    font-size: 14pt;
+    margin-top: 24pt;
+    margin-bottom: 12pt;
+    page-break-after: avoid;
+}
+
+p {
+    text-indent: 0.5in;
+    margin-bottom: 12pt;
+    text-align: justify;
+}
+
+/* Captions for figures and tables */
+.caption {
+    font-size: 11pt;
+    font-weight: bold;
+    text-align: center;
+    line-height: 1;
+    margin-top: 6pt;
+    margin-bottom: 12pt;
+    text-indent: 0;
+}
+
+img {
+    display: block;
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 12pt;
+    font-size: 11pt;
+    line-height: 1;
+}
+
+table, th, td {
+    border: 1px solid black;
+}
+
+th, td {
+    padding: 6pt;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* Code Blocks */
+pre {
+    background-color: #f8f9fa;
+    border: 1px solid #ccc;
+    padding: 10pt;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 10pt;
+    white-space: pre-wrap;
+    text-indent: 0;
+}
+
+.page-break {
+    page-break-before: always;
+}
+
+.center {
+    text-align: center;
+    text-indent: 0;
+}
+
+/* Preliminary pages */
+.roman-page {
+    /* Handled by Puppeteer footer config but useful for context */
+}
+
+/* No page number */
+.no-page-number {
+    /* Handled by Puppeteer footer config */
+}

@@ -1,0 +1,25 @@
+graph LR
+    A[Raw Query] --> B(Extract Negative Constraints)
+    B --> C(Extract Positive Constraints)
+    C --> D(Extract Ratings)
+    D --> E(Extract Cities & Countries)
+    E --> F[Semantic Intent String]
+
+    F --> G(Encode with all-MiniLM-L6-v2)
+    G --> H[Query Vector]
+    
+    H --> I(FAISS L2 Similarity Search)
+    I --> J[Top N Candidates]
+    
+    J --> K(Apply Location Filter)
+    K --> L(Apply Rating Filter)
+    L --> M(Apply Positive/Negative Filters)
+    
+    M --> N(Calculate Confidence Score)
+    N --> O[Ranked Results + Explainability]
+    
+    classDef process fill:#a18cd1,stroke:#fbc2eb,stroke-width:2px;
+    classDef data fill:#84fab0,stroke:#8fd3f4,stroke-width:2px;
+    
+    class A,F,H,J,O data;
+    class B,C,D,E,G,I,K,L,M,N process;

@@ -1,0 +1,22 @@
+sequenceDiagram
+    participant User
+    participant Streamlit as Frontend
+    participant FastAPI as Backend
+    participant NLP as SentenceTransformer
+    participant FAISS as FAISS Index
+    participant SQLite as Database
+
+    User->>Streamlit: Enters Search Query
+    Streamlit->>FastAPI: POST /search {query, top_k}
+    FastAPI->>FastAPI: Parse constraints & locations
+    FastAPI->>NLP: Generate query embedding
+    NLP-->>FastAPI: 384-dimensional float vector
+    FastAPI->>FAISS: index.search(query_vector, 1000)
+    FAISS-->>FastAPI: Top 1000 hotel IDs
+    FastAPI->>SQLite: Fetch hotel metadata for IDs
+    SQLite-->>FastAPI: List of Hotel Objects
+    FastAPI->>FastAPI: Filter strictly by location & constraints
+    FastAPI->>FastAPI: Calculate Match Confidence %
+    FastAPI->>FastAPI: Build Explainability Payload
+    FastAPI-->>Streamlit: Ranked Results + Explainability JSON
+    Streamlit->>User: Display UI Cards & Badges

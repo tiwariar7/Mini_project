@@ -1,24 +1,26 @@
+"""
+NLP model loading and FAISS vector index loading.
+"""
+
 import streamlit as st
-import numpy as np
 import faiss
+import os
 from sentence_transformers import SentenceTransformer
 
-MODEL_NAME = 'all-MiniLM-L6-v2'
-
+from config import MODEL_NAME, FAISS_INDEX_PATH
 
 @st.cache_resource
 def load_model():
-    """Load the sentence-transformer NLP model."""
+    """Load the sentence-transformer model."""
     return SentenceTransformer(MODEL_NAME)
 
-
 @st.cache_resource
-def build_index(_model, text_data):
-    """Build a FAISS index from the given text data using the model."""
-    embeddings = _model.encode(text_data, convert_to_tensor=False)
-    embeddings = np.array(embeddings).astype('float32')
-
-    dimension = embeddings.shape[1]
-    index = faiss.IndexFlatL2(dimension)
-    index.add(embeddings)
-    return index
+def load_index():
+    """
+    Load the pre-computed FAISS index from disk.
+    """
+    if os.path.exists(FAISS_INDEX_PATH):
+        return faiss.read_index(FAISS_INDEX_PATH)
+    else:
+        st.error(f"FAISS index not found at {FAISS_INDEX_PATH}.")
+        return None

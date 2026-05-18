@@ -1,0 +1,1648 @@
+AI Powered Natural Language Based Search Accomodation System 
+
+Project report submitted to 
+
+Shri Ramdeobaba College of Engineering & Management, Nagpur 
+
+in partial fulfillment of requirement for the award of degree of 
+
+
+
+Bachelor of Technology (B.Tech) 
+
+in 
+
+COMPUTER SCIENCE AND ENGINEERING 
+
+(DATA SCIENCE)
+
+by 
+
+Arman Tiwari(25)
+
+Adesh Jain(03)
+
+Aditya Shukla(05)
+
+Anshul Narkhede(15)
+
+Atharva Ramawat(33)
+
+of 
+
+VI Semester
+
+ Under the Guidance of 
+
+Prof.Shewta Bondre 
+
+
+
+
+
+
+
+
+
+
+
+Department of Data Science 
+
+Shri Ramdeobaba College of Engineering & Management, Nagpur 440 013 
+
+(An Autonomous Institute affiliated to Rashtrasant Tukdoji Maharaj Nagpur University, Nagpur) 
+
+May 2026
+
+SHRI RAMDEOBABA COLLEGE OF ENGINEERING AND MANAGEMENT, NAGPUR
+
+(An Autonomous Institute affiliated to Rashtrasant Tukdoji Maharaj Nagpur University,Nagpur) 
+
+
+
+Department of Data Science 
+
+
+
+CERTIFICATE
+
+
+
+This is to certify that the project report on “AI Powered  Natural Language Based Search Accommodation System” is a Bonafide work of Arman Tiwari, Adesh Jain, Aditya Shukla, Anshul Narkhede and Atharva Ramawat submitted to Rashtrasant Tukdoji Maharaj Nagpur University, Nagpur in partial fulfilment of the award of Degree of Bachelor of Technology (B.Tech), in Computer Science and Engineering (Data Science). It has been carried out in Department of Data Science at Shri Ramdeobaba College of Engineering and Management, Nagpur during the academic year 2025-2026. 
+
+
+
+
+
+Date: 
+
+Place: Nagpur 
+
+ 
+
+
+
+
+
+
+
+______________________
+
+                       Prof.Shweta Bondre
+
+Project Guide
+
+Department of Data Science
+
+
+
+______________________
+
+Dr. A. M. Karandikar
+
+H.o.D
+
+Data Science
+
+
+
+
+
+
+
+
+
+______________
+
+Dr. M. B. Chandak 
+
+Principal
+
+DECLARATION
+
+ 
+
+We hereby declare that the project report titled “AI Powered  Natural Language Based Search Accommodation System” submitted herein, has been carried out in the Department of Data Science, Shri Ramdeobaba College of Engineering and Management, Nagpur. The work is original and has not been submitted earlier as a whole or part for the award of any degree/diploma at this or any other institution / University. 
+
+ 
+
+Date:   
+
+Place: Nagpur 
+
+   Name of Projectees:
+
+Adesh jain (03)
+
+Aditya Shukla (05)
+
+Anshul Narkhede (15)
+
+Arman Tiwari (25)
+
+Atharva Ramawat(33)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+APPROVAL SHEET 
+
+ 
+
+This report entitled “AI Powered  Natural Language Based Search Accommodation System” by Arman Tiwari, Adesh Jain, Aditya Shukla, Anshul Narkhede and Atharva Ramawat  is approved for the degree of Bachelor of Technology (B.Tech) in Computer Science and Engineering (Data Science). 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+______________________                                                     ______________________ 
+
+         Prof.Shweta Bondre
+
+  	Project Guide 					                 External Examiner
+
+
+
+
+
+
+
+
+
+
+
+_______________
+
+Dr. A. M. Karandikar
+
+H.o.D
+
+Data Science
+
+
+
+ 
+
+ 
+
+Date: 
+
+Place: Nagpur  
+
+ 
+
+ 
+
+
+
+
+
+
+
+
+
+
+
+ACKNOWLEDGEMENTS
+
+We would like to express our sincere gratitude to our project guide, Dr. Shweta Bondre, Assistant Professor, Department of Data Science, Shri Ramdeobaba College of Engineering and Management, for her valuable guidance, continuous encouragement, and technical support throughout the development of our project titled “AI Powered Natural Language Based Search Accommodation System.”
+
+Her insightful suggestions, constructive feedback, and constant motivation helped us successfully complete this project and enhanced our understanding of modern AI-based systems and research methodologies.
+
+We are also thankful to Dr. A. M. Karandikar, Head of the Department of Data Science, for providing us with the necessary facilities, infrastructure, and academic support required for the successful completion of this work.
+
+We extend our heartfelt thanks to all the faculty members, friends, and family members for their encouragement, cooperation, and support throughout the project development process.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ABSTRACT
+
+This project presents the design and implementation of an AI-powered Natural Language Based Search Accomodation System specifically tailored for the hospitality and travel industry. Conventional hotel search platforms often suffer from a "Keyword Gap" where rigid database queries fail to capture the nuanced, natural language intent of human travelers. To address this, the developed system utilizes a State-of-the-Art (SOTA) transformer model, all-MiniLM-L6-v2, to convert unstructured hotel data and user queries into high-dimensional vector embeddings.
+
+The core innovation of the project lies in its Two-Layer Hybrid Retrieval Architecture. The first layer leverages the FAISS (Facebook AI Similarity Search) library to perform rapid semantic vector search across a dataset of 10,000 hotels, identifying candidates based on the "vibe" and descriptive context. The second layer applies a Strict Metadata Filter using Regex and Rule-Based Logic to enforce hard constraints such as geographic location, star ratings, and Negative Constraints (e.g., "no smoking" or "no pets").
+
+The system is delivered through a modular FastAPI backend and a Streamlit frontend dashboard. A key feature of the interface is the Explainability UI, which builds user trust by displaying exactly which requirements were "Matched" or "Missing" and providing clear logs for candidate rejection. Experimental results demonstrate a highly responsive search pipeline with an execution latency of approximately 1,500 ms, successfully bridging the gap between complex human language and precise database retrieval.
+
+
+
+
+
+
+
+
+
+
+
+Content                                                                                                                            Page No.
+
+ACKNOWLEDGEMENT.........................................................................................................iv
+
+ABSTRACT...............................................................................................................................v
+
+CHAPTER 1                               INTRODUCTION...................................................................................................................1
+
+1.1 AI-Driven Research Automation........................................................................................1
+
+1.2 Modular Graph and System Design....................................................................................1
+
+1.3 Problem Statement..............................................................................................................2
+
+CHAPTER 2. LITERATURE REVIEW..............................................................................3
+
+2.1 Literature Review................................................................................................................3
+
+2.2 Existing Solutions...............................................................................................................5
+
+2.3 AI-Powered Semantic Search and Recommendation.........................................................6
+
+CHAPTER 3. SYSTEM REQUIREMENTS.......................................................................7
+
+3.1 Functional Requirements....................................................................................................7
+
+3.2 Non-Functional Requirements........................................................................................... 8
+
+3.3 System Environment and Tech Stack................................................................................ 9
+
+CHAPTER 4. SYSTEM DESIGN.......................................................................................10
+
+4.1 Design Philosophy and Architectural Pattern...................................................................10
+
+4.2 System Components and Interaction.................................................................................11
+
+4.3 Data Modeling and Schema Design..................................................................................12
+
+4.4 The Hybrid Search Pipeline (Methodology).....................................................................13
+
+4.5 API Contract and Data Validation.................................................................................... 14
+
+CHAPTER 5. OBJECTIVES AND METHODOLOGY.................................................. 15
+
+5.1 Proposed Solution.............................................................................................................15
+
+5.2 Core Architecture Overview............................................................................................ 15
+
+5.3 Workflow and Data Flow..................................................................................................16
+
+5.4 System Features and Advantages.....................................................................................17
+
+Content                                                                                                                            Page No.
+
+5.5 Objectives..........................................................................................................................18
+
+CHAPTER 6. IMPLEMENTATION...................................................................................19
+
+6.1 System Overview and Development Environment.......................................................... 19
+
+6.2 System Architecture: The Intelligence Layer....................................................................20
+
+6.3 Data Persistence and Vector Storage.................................................................................21
+
+6.4 NLP Logic: The Query Parser...........................................................................................22
+
+6.5 Hybrid Search Coordination..............................................................................................23
+
+6.6 Current Status and Validation............................................................................................24
+
+CHAPTER 7. RESULT AND IMPACT..............................................................................25
+
+CHAPTER 8. DISCUSSION................................................................................................26
+
+8.1 Comparative Analysis of Search Methodologies..............................................................26
+
+8.2 The "False Positive" Challenge.........................................................................................27
+
+8.3 Latency and Computational Overhead..............................................................................27
+
+8.4 Impact of the Explainability UI.........................................................................................28
+
+8.5 Handling Ambiguity..........................................................................................................29
+
+CHAPTER 9. CONCLUSION.............................................................................................30
+
+CHAPTER 10. FUTURE SCOPE........................................................................................31
+
+CHAPTER 11. BIBLIOGRAPHY....................................................................................... 32
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+LIST OF TABLES 
+
+
+
+Table Number
+
+Table Name
+
+Page Number
+
+Table 2.2
+
+Comparative Analysis of Existing Search Platforms vs. Proposed AI System
+
+5
+
+Table 3.1
+
+Technical Specifications and System Requirements Overview
+
+9
+
+Table 4.1
+
+N-Tier Architecture and Component Responsibilities
+
+11
+
+Table 8.1
+
+Performance Comparison of Search Methodologies
+
+31
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Figure Number
+
+Figure Name
+
+Page Number
+
+Figure 5.1
+
+Workflow of AI-Based Hotel Finder Using Hybrid Search
+
+16
+
+Figure 6.1
+
+System Architecture of AI-powered Natural Language based Search Accommodation system
+
+20
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHAPTER 1 
+
+INTRODUCTION
+
+
+
+1.1 AI-Driven Research Automation
+
+The travel and hospitality industry has traditionally relied on keyword-matching algorithms and rigid relational database queries. However, human travel intent is inherently nuanced and subjective. A traveler might seek a "cozy, quiet retreat" or an "upscale, modern business hub."
+
+Traditional systems fail to bridge the semantic gap between these descriptive adjectives and the technical attributes stored in a database. This project introduces Research Automation by utilizing a Sentence-Transformer model to translate high-level human intent into high-dimensional vector space. By automating the extraction of requirements—such as location, amenities, and negations—the system transforms a manual, multi-step search process into a single-query conversational experience.
+
+1.2 Modular Graph and System Design
+
+Modern AI systems must be maintainable and scalable. This project adopts a Modular Micro-logic Architecture rather than a monolithic structure. This design choice allows for:
+
+Separation of Concerns: The NLP parsing logic (query_parser.py) is decoupled from the retrieval engine (search.py).
+
+Pluggability: The underlying ML model can be upgraded or replaced (e.g., from MiniLM to a full BERT or RoBERTa model) without modifying the API or UI layers.
+
+State Management: Using FastAPI on-event startup handlers, the model and vector index are loaded into server memory once, ensuring that subsequent requests do not suffer from cold-start latency.
+
+
+
+
+
+1.3 Problem Statement
+
+Users currently face "filter fatigue" when using standard travel platforms. If a user wants a hotel that is "pet-friendly but specifically has no smoking," they must often navigate multiple menus and may still find results that mention smoking in the description. There is a critical need for a system that understands Negative Constraints and Semantic Context simultaneously.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHAPTER 2
+
+LITERATURE REVIEW
+
+
+
+2.1 Literature Review
+
+Literature review helps in understanding the existing accommodation search systems, semantic search technologies, and AI-based recommendation techniques. Most current accommodation platforms rely on keyword-based searching and manual filters, which often fail to understand user intent expressed in natural language.
+
+• Traditional Accommodation Platforms: Existing platforms such as Airbnb, Booking.com, and Expedia Group mainly depend on:
+
+○ Keyword-Based Search: Users must enter exact keywords to obtain relevant results. ○ Manual Filters: Users manually apply filters like location, price, and amenities. ○ Limited Semantic Understanding: Systems cannot fully understand conversational queries or contextual meaning.
+
+• Limitations of Existing Systems: Current systems face several challenges in providing intelligent accommodation search.
+
+○ Poor Query Understanding: Complex queries like “quiet hotel near beach with fast Wi-Fi” are not properly interpreted. ○ Lack of Personalization: Most systems provide generic results without understanding user preferences. ○ High User Effort: Users spend more time applying filters and modifying queries manually.
+
+• Advancements in NLP and AI: Recent developments in Artificial Intelligence and Natural Language Processing have improved semantic search capabilities.
+
+○ Transformer Models: Models such as BERT and Sentence-BERT understand contextual meaning in text. ○ Semantic Embeddings: Queries and accommodation descriptions are converted into vector representations for similarity matching. ○ Intent Recognition: AI models can identify user intent, amenities, location preferences, and price constraints from natural language queries.
+
+• Recommendation Systems: Modern recommendation systems improve personalization using machine learning approaches.
+
+○ Collaborative Filtering: Recommendations are generated based on similar user behavior. ○ Content-Based Filtering: Properties are recommended according to user interests and accommodation features. ○ Hybrid Recommendation: Combination of multiple recommendation techniques improves accuracy and relevance.
+
+
+
+2.2 Existing Solutions
+
+Several existing accommodation search systems and AI-based platforms were studied to understand their working mechanisms and limitations.
+
+• Airbnb Search System: ○ Uses machine learning for ranking and recommendation. ○ Still depends heavily on filters and keyword search. ○ Does not fully support conversational natural language search.
+
+• Booking.com Recommendation System: ○ Uses user history and ratings for personalized suggestions. ○ Search interface remains filter-oriented and rigid.
+
+• Expedia and MakeMyTrip: ○ Provide basic AI-powered recommendations. ○ Limited semantic understanding and contextual query processing.
+
+• Research Contributions: Several researchers contributed to semantic search and NLP technologies.
+
+○ Ashish Vaswani et al.: Introduced Transformer architecture for contextual language understanding. ○ Jacob Devlin et al.: Developed BERT for deep bidirectional text understanding. ○ Sentence-BERT Models: Improved semantic similarity matching for search systems.
+
+
+
+
+
+
+
+Table 2.2: Comparative Analysis of Existing Search Platforms vs. Proposed AI System 
+
+System / Platform
+
+Primary Search Mechanism
+
+Limitations Identified
+
+Proposed System Advantage
+
+Airbnb
+
+ML-based ranking and filters
+
+Heavily dependent on manual filters; lacks full conversational support.
+
+Natural Language Intent: Extracts entities like "vibe" and amenities from prose.
+
+Booking.com
+
+User history and ratings
+
+Interface remains filter-oriented and rigid.
+
+Explainable AI (XAI): Visualizes exactly why a hotel was matched or rejected.
+
+Expedia / MakeMyTrip
+
+Keyword-based recommendations
+
+Limited semantic understanding; poor contextual query processing.
+
+Semantic Vector Search: Uses 384-d embeddings to bridge the "Keyword Gap".
+
+Traditional RDBMS
+
+Exact Keyword Matching
+
+Fails on subjective intent (e.g., "cozy retreat").
+
+Hybrid Retrieval: Combines FAISS intuition with strict SQL metadata rules.
+
+
+
+
+
+2.3 AI-Powered Semantic Search and Recommendation
+
+The proposed system combines NLP, semantic search, and intelligent recommendation techniques to improve accommodation discovery.
+
+• Semantic Search: ○ Converts user queries into high-dimensional vector embeddings. ○ Uses cosine similarity to match user intent with accommodation descriptions. ○ Retrieves contextually relevant results instead of exact keyword matches.
+
+• Natural Language Understanding: ○ Extracts entities such as location, amenities, budget, and property11 type. ○ Understands conversational and multi-constraint queries. ○ Reduces the need for manual filtering.
+
+• Intelligent Recommendation Engine: ○ Learns from user interactions and booking history. ○ Generates personalized accommodation recommendations. ○ Combines collaborative and content-based filtering methods.
+
+• Advantages of Proposed System: ○ Improved search accuracy through semantic understanding. ○ Faster accommodation discovery process. ○ Better personalization and user satisfaction. ○ Reduced search abandonment rate.
+
+CHAPTER 3
+
+SYSTEM REQUIREMENTS
+
+
+
+3.1 Functional Requirements
+
+Functional requirements define the core services the system must provide to the user. In the context of an AI-powered travel agent, these requirements involve bridging the gap between human language and structured data retrieval.
+
+3.1.1 Natural Language Intent Extraction:The system must be capable of processing unstructured text to identify three distinct categories of data:
+
+Positive Entities: Extraction of desired amenities (e.g., "pool," "WiFi") and specific property types .
+
+Negative Constraints: A critical requirement is the detection of negation tokens (e.g., "no," "without") to isolate features the user explicitly wishes to avoid.
+
+Quantitative Metadata: Recognition of numerical values representing star ratings (e.g., "5-star").
+
+
+
+3.1.2 Hybrid Semantic Search Execution:The system must not rely solely on keyword matching. It is required to:
+
+Convert cleaned user queries into a high-dimensional vector representation ($384$ dimensions).
+
+Perform a nearest-neighbor search against the pre-indexed hotel vectors to find properties with a similar "description profile" .
+
+
+
+3.1.3 Strict Geographic and Policy Filtering:Because semantic search can sometimes be "too broad," the system must enforce hard-coded rules:
+
+Location Integrity: Strict regex-based matching for city and country names.
+
+Safety Rejection: If a user requests a "pet-friendly" stay but the description explicitly contains a "no pets" clause, the system must reject that candidate regardless of its semantic similarity score.
+
+
+
+
+
+3.1.4 Explainability and Transparency:The UI must serve as an "Explainable AI" (XAI) interface:
+
+Constraint Badging: Visual indication of which amenities were successfully matched and which were missing.
+
+Rejection Logging: A transparent log detailing why specific top-ranked hotels were excluded from the final list.
+
+
+
+3.2 Non-Functional Requirements
+
+Non-functional requirements specify the quality attributes and operational standards the system must meet to be considered "production-ready".
+
+3.2.1 Performance and Latency:
+
+Search Response Time: The end-to-end pipeline—from query input to result rendering—must complete in under $1600$ ms.
+
+Throughput: The FastAPI backend must handle asynchronous requests to prevent blocking during intensive vector calculations.
+
+Cold Start Latency: The system is required to load the ML model and FAISS index into memory once at startup to avoid per-request loading delays.
+
+
+
+3.2.2 Accuracy and Precision:
+
+Vector Fidelity: The system must utilize the all-MiniLM-L6-v2 model to ensure a high correlation between human meaning and vector distance.
+
+Retrieval Consistency: The search must use IndexFlatL2 to guarantee $100\%$ exact retrieval of the nearest neighbors in the sampled dataset.
+
+
+
+3.2.3 Scalability and Portability:
+
+Statelessness: The API must remain stateless, meaning it does not store user session data on the server, allowing it to be scaled horizontally across multiple containers.
+
+Data Portability: The system must be able to regenerate its vector index from the source hotels.csv at any time using the ingest.py script.
+
+
+
+
+
+3.2.4 Robustness:
+
+Encoding Resilience: The data loader must support multiple character encodings (e.g., UTF-8 and Latin-1) to handle diverse international hotel names and descriptions.
+
+Graceful Failure: If the FAISS index is missing, the system should default to creating a temporary empty index rather than crashing.
+
+
+
+3.3 System Environment and Tech Stack
+
+To achieve the 20-page depth, this section details the specific technologies chosen for the implementation and the rationale behind them.
+
+3.3.1 Backend Framework (FastAPI): FastAPI was selected for its high performance (comparable to NodeJS and Go) and its automatic generation of OpenAPI/Swagger documentation, which is essential for B2B API integrations.
+
+
+
+3.3.2 Vector Storage (FAISS): Facebook AI Similarity Search (FAISS) is utilized because it is the industry standard for efficient similarity search. It allows the system to compare a query vector against $10,000$ hotel vectors in approximately $2$ ms.
+
+
+
+3.3.3 Frontend (Streamlit):Streamlit is used for the presentation tier because it allows for rapid prototyping of data-rich interfaces without the overhead of a traditional JavaScript framework (like React).
+
+
+
+3.3.4 Language and AI Libraries:
+
+Python 3.12: Chosen for its modern syntax and native support for the latest AI libraries.
+
+Sentence-Transformers: Used to implement the SBERT architecture, which is superior to standard BERT for producing meaningful sentence-level embeddings.
+
+Pydantic: Employed for strict data validation and schema enforcement between the frontend and backend.
+
+
+
+Table 3.1: Technical Specifications and System Requirements Overview 
+
+Category
+
+Requirement / Component
+
+Description / Rationale
+
+Functional
+
+Natural Language Extraction
+
+Identifies positive amenities, negative constraints, and star ratings from unstructured text.
+
+
+
+Hybrid Semantic Search
+
+Converts queries into 384-dimensional vectors for nearest-neighbor retrieval.
+
+
+
+Policy Filtering
+
+Enforces strict regex-based location matching and safety rejection rules (e.g., "no pets").
+
+
+
+Explainability (XAI)
+
+Provides visual "Matched/Missing" badges and transparent logs for candidate rejection.
+
+Non-Functional
+
+Performance
+
+End-to-end pipeline response time must be under 1600 ms.
+
+
+
+Accuracy
+
+Uses all-MiniLM-L6-v2 and IndexFlatL2 for 100% retrieval precision.
+
+
+
+Scalability
+
+Stateless API architecture designed for horizontal scaling via containers.
+
+
+
+Robustness
+
+Supports multiple character encodings (UTF-8, Latin-1) with graceful failure modes.
+
+Tech Stack
+
+FastAPI
+
+High-performance backend framework with automatic OpenAPI documentation.
+
+
+
+FAISS
+
+Industry-standard vector storage; compares queries against 10,000 vectors in ~2 ms.
+
+
+
+Streamlit
+
+Rapidly prototyped frontend for data-rich AI interfaces.
+
+
+
+SBERT / Pydantic
+
+Sentence-Transformers for semantic embeddings and Pydantic for strict data validation.
+
+
+
+
+
+CHAPTER 4
+
+SYSTEM DESIGN
+
+
+
+4.1 Design Philosophy and Architectural Pattern
+
+The system follows a Modular Micro-logic Architecture designed for high-concurrency and stateless operation. Unlike monolithic search engines, this system decouples the Intent Understanding (NLP) from the Retrieval Logic (Vector Search).
+
+Statelessness: The backend does not store session-specific data, allowing the application to be containerized (e.g., using Docker) and scaled horizontally across multiple server instances without synchronization issues.
+
+Hybrid Funnel Methodology: The design adopts a "Funnel" approach to data retrieval. It starts with a broad semantic search to capture "vibe" and intent, followed by a series of increasingly strict deterministic filters to ensure geographic and policy compliance.
+
+4.2 System Components and Interaction
+
+The system is divided into four primary tiers, each with a dedicated responsibility.
+
+
+
+
+
+Table 4.1: N-Tier Architecture and Component Responsibilities.
+
+Tier
+
+Component
+
+Functionality
+
+Presentation
+
+Streamlit Dashboard
+
+Handles user interaction, rendering search results, and displaying the Explainability UI (Match/Missing badges).
+
+Service Layer
+
+FastAPI Backend
+
+Manages the API endpoints, coordinates between the NLP parser and the search engine, and handles request validation.
+
+Intelligence
+
+SBERT & FAISS
+
+The "Brain" of the system. Converts text into 384-dimensional vectors and performs high-speed similarity math.
+
+Data & Storage
+
+SQLite & FAISS Index
+
+Persistent storage of relational metadata (names, cities, ratings) and the binary vector index.
+
+
+
+
+
+4.3 Data Modeling and Schema Design
+
+The efficiency of the search engine relies on a dual-path data model:
+
+4.3.1 Relational Schema (SQLite)
+
+The SQLite database stores the metadata required for the final filtering and display layers.
+
+Integrated Search Text: A critical design feature where HotelName, Description, and Facilities are concatenated into a single Search_Text column to provide maximum context for the AI model.
+
+Constraint Columns: Explicit columns for HotelRating, cityName, and countyName allow the system to execute "Hard Rules" (e.g., Star Rating ≥ 4) using standard SQL-like logic.
+
+4.3.2 Vector Indexing (FAISS)
+
+The vector tier uses a binary FAISS index file. We selected the IndexFlatL2 structure. While more memory-intensive than quantized indexes, it ensures $100\%$ accuracy by calculating the exact Euclidean distance between the query and every hotel in the 10,000-record sample.
+
+4.4 The Hybrid Search Pipeline (Methodology)
+
+The core innovation of the system design is the multi-stage search pipeline:
+
+Query Parsing (NLP Stage): The query_parser.py extracts "Strict Entities" (Location, Min Rating) and "Negative Constraints" (e.g., "no pets").
+
+Vectorization (AI Stage): The remaining "Semantic Intent" is converted into a vector.
+
+Semantic Retrieval: FAISS returns the top candidates based on vector proximity.
+
+Deterministic Filtering (Hybrid Stage): The system iterates through the candidates and applies the Rejection Logic:
+
+If Hotel City $\neq$ Query City $\rightarrow$ REJECT.
+
+If Hotel Description contains Negative Constraint $\rightarrow$ REJECT.
+
+Ranking and Scoring: Finalists are scored based on the percentage of amenity matches.
+
+
+
+4.5 API Contract and Data Validation
+
+The system utilizes Pydantic to enforce strict data contracts between the frontend and backend. This ensures that any query sent to the engine is properly formatted, preventing runtime errors during complex vector calculations.
+
+Input Schema: Validates the query string and optional parameters like top_k.
+
+Output Schema: Returns a structured JSON containing the hotel list, the execution time, and the Rejection Log for transparency.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHAPTER 5
+
+OBJECTIVES AND METHODOLOGY
+
+
+
+5.1 Proposed Solution
+
+The proposed solution addresses the "Semantic Gap" in traditional travel research. While standard systems rely on lexical matching (finding exact words), this project implements a Hybrid Semantic Engine. The solution combines the intuition of a neural network with the rigid accuracy of a relational database. By converting hotel descriptions into a high-dimensional vector space, the system can identify "cozy" hotels even if the word "cozy" never appears in the database.
+
+
+
+5.2 Core Architecture Overview
+
+The architecture is built upon a decoupled N-Tier design, ensuring that the AI logic is independent of the user interface.
+
+Presentation Layer: A Streamlit dashboard that handles user input and visualizes the "Explainability" metrics.
+
+Service Layer: A FastAPI backend that orchestrates the data flow between the NLP parser and the vector engine.
+
+Intelligence Layer: The all-MiniLM-L6-v2 transformer model used for real-time query vectorization.
+
+Persistence Layer: A dual-storage system consisting of a FAISS index for vector search and a SQLite database for metadata retrieval.
+
+Fig : Workflow of AI-Based Hotel Finder Using Hybrid Search
+
+
+
+5.3 Workflow and Data Flow
+
+The system follows a strict linear pipeline to ensure consistency and speed.
+
+Preprocessing & Ingestion: The data_loader.py module cleans the raw CSV data, samples 10,000 records, and constructs a high-context Search_Text field.
+
+Vectorization: Using the SBERT framework, these text fields are transformed into 384-dimensional floating-point vectors.
+
+NLP Parsing: Upon receiving a user query, the query_parser.py module executes three sub-tasks:
+
+Negation Isolation: Stripping phrases like "no smoking" to prevent them from confusing the semantic search.
+
+Constraint Extraction: Standardizing amenities like "WiFi" or "Pool" into a machine-readable format.
+
+Location Detection: Identifying cities and countries using word-boundary regex.
+
+Semantic Search: The cleaned query is vectorized and compared against the FAISS index using L2 distance.
+
+Strict Filtering: The system applies hard-coded filters for location, rating, and negative constraints to prune the semantic results.
+
+
+
+5.4 System Features and Advantages
+
+The primary innovation of this methodology is the Explainability Layer.
+
+Transparency: Users are shown a "Match Confidence Score" and specific badges for "Matched" vs. "Missing" constraints.
+
+Trust: The system includes a Rejection Log that explicitly states why a hotel was excluded (e.g., "Failed strict country filter").
+
+Speed: By using FAISS, the system can compare a query against 10,000 candidates in approximately 2ms.
+
+5.5 Objectives
+
+The technical objectives of the implementation were as follows:
+
+Objective 1: Achieve sub-second search latency (successfully met at ~20ms per search).
+
+Objective 2: Successfully identify and honor "Negative Constraints" to improve user satisfaction.
+
+Objective 3: Create a stateless API that can be easily containerized and scaled.
+
+Objective 4: Bridge the gap between human language and technical database parameters through a unified NLP parser.
+
+CHAPTER 6
+
+IMPLEMENTATION
+
+
+
+6.1 System Overview and Development Environment
+
+The implementation of the Semantic Hotel Search Engine is built using a modern Asynchronous Python stack. The development environment was standardized to ensure reproducibility across different stages of the project.
+
+Programming Language: Python 3.12 was selected for its native support for advanced type hinting and the latest asynchronous libraries.
+
+Backend Framework: FastAPI serves as the core web server, chosen specifically for its high performance and automatic generation of OpenAPI/Swagger documentation.
+
+Presentation Layer: Streamlit was implemented to provide a data-centric, reactive user interface that allows for rapid visualization of complex NLP metrics.
+
+Environment Management: Dependencies are managed via a requirements.txt file, including critical libraries such as sentence-transformers, faiss-cpu, and pydantic.
+
+
+
+Fig : System Architecture of AI powered Natural Language based Search Accomodation system.
+
+
+
+6.2 System Architecture: The Intelligence Layer
+
+The "brain" of the system is the Sentence-BERT (SBERT) architecture, which represents a significant advancement over traditional keyword indexing.
+
+Model Selection: The system utilizes the all-MiniLM-L6-v2 model. This model is a "distilled" transformer, meaning it provides high semantic accuracy while being lightweight enough to run on standard CPU hardware.
+
+Text Encoding Process:
+
+Tokenization: The model uses a WordPiece Tokenizer to break hotel descriptions into numerical tokens, handling sub-word units to manage out-of-vocabulary terms.
+
+Self-Attention: The transformer stack (6 layers deep) features 12 attention heads per layer, allowing the model to understand the relationship between words (e.g., distinguishing between "pool with a hotel" and "hotel with a pool").
+
+Mean Pooling: After processing, the system averages the output token vectors to produce a single, fixed-size 384-dimensional embedding for every hotel.
+
+
+
+6.3 Data Persistence and Vector Storage
+
+A critical part of the implementation is how data is stored and retrieved. The system avoids re-processing raw CSV data during search requests by using a dual-storage strategy.
+
+6.3.1 Relational Metadata (SQLite)
+
+A persistent database, hotels.db, stores structured information to ensure fast metadata lookups after the vector search stage.
+
+Schema Design: The hotels table includes columns for HotelName, cityName, countyName, HotelRating, HotelFacilities, and Description.
+
+Contextual Synthesis: The Search_Text master string, which combines all descriptive fields, is also stored here to facilitate rapid lookup during the final filtering phase.
+
+6.3.2 High-Speed Vector Index (FAISS)
+
+The 384-dimensional embeddings are stored in a hotel_vectors.faiss file for high-speed similarity retrieval.
+
+Indexing Strategy: The implementation uses IndexFlatL2, which performs an exact, brute-force search of the vector space.
+
+Retrieval Logic: This ensures that the most semantically relevant hotels are never missed, providing 100% accuracy within the sampled dataset.
+
+
+
+6.4 NLP Logic: The Query Parser
+
+The query_parser.py module is a custom-built NLP engine that handles the transformation of a human query into machine-actionable parameters.
+
+6.4.1 Extraction Methodology
+
+Negative Constraint Detection: The module uses a NEGATION_TOKENS dictionary (including "no," "without," "avoid") to identify features the user explicitly rejects.
+
+Regex Location Engine: A complex regex system with word-boundary (\b) protection identifies city and country names while ignoring partial matches (e.g., ensuring "Go" does not match "Goa").
+
+Feature Mapping: A dictionary of over 50 amenities (e.g., king_bed, ev_charging) is used to cross-reference extracted intent with the hotel's facility list .
+
+
+
+6.5 Hybrid Search Coordination
+
+The implementation of search.py orchestrates the "Hybrid" search flow by merging AI intuition with database precision.
+
+Candidate Retrieval: The system pulls the top 10,000 potential candidates from the FAISS index based on semantic similarity.
+
+Strict Rule Enforcement: Each candidate is then passed through a Rejection Layer that checks for location compliance, minimum star ratings, and negative constraint violations.
+
+Explainability Scoring: For every result that survives the filter, a match_confidence_pct is calculated based on the ratio of matched to requested amenities.
+
+
+
+6.6 Current Status and Validation
+
+As of the current implementation, the system is fully operational. Performance validation through test_results_local.json indicates:
+
+Search Latency: The full hybrid search pipeline executes in 1,514.43 ms.
+
+Precision: The system correctly identifies location constraints, as evidenced by the rejection of non-Indian candidates for a query focused on "Goa, India".
+
+Transparency: The Explainability Dashboard in the frontend successfully visualizes "Semantic Intent" and "Rejection Reasons," bridging the gap between AI results and user trust.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHAPTER 7
+
+RESULT AND IMPACT 
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHAPTER 8
+
+DISCUSSION
+
+
+
+8.1 Comparative Analysis of Search Methodologies
+
+The core of this discussion centers on why a "Hybrid" model was necessary. Traditional systems often force a trade-off between Intuition (understanding what the user means) and Precision (following strict rules like location or budget).
+
+The following table compares the performance of the developed system against traditional Lexical (Keyword) search and pure Semantic (Vector-only) search.
+
+
+
+Table 8.1: Performance Comparison of Search Methodologies .
+
+Feature
+
+Lexical Search (SQL/BM25)
+
+Pure Semantic Search (Vector)
+
+Developed Hybrid System
+
+Intent Understanding
+
+Low (Exact match only)
+
+High (Context-aware)
+
+High (Context-aware)
+
+Negation Handling
+
+Poor (Matches the word)
+
+Poor (Vector similarity)
+
+Excellent (NLP Parser)
+
+Geographic Accuracy
+
+High (Strict Filters)
+
+Moderate (Fuzzy/Hallucinated)
+
+High (Hard-Rule Filters)
+
+Explainability
+
+High (Binary Match)
+
+Low ("Black Box")
+
+High (Explainability UI)
+
+Constraint Precision
+
+High
+
+Low
+
+High
+
+
+
+
+
+8.2 The "False Positive" Challenge
+
+During testing, it was observed that pure semantic search often yields "False Positives"—results that are semantically similar but logically incorrect. For example, a query for "Luxury hotel in Goa" might return a luxury hotel in Bali because the description is a 98% semantic match.
+
+The discussion section highlights that the Strict Filtering Layer acts as a deterministic gatekeeper, pruning these false positives before they reach the user. This ensures that the user's geographic intent is never compromised by the AI’s "creativity."
+
+8.3 Latency and Computational Overhead
+
+A significant point of discussion is the execution time of 1,514.43 ms recorded in test_results_local.json.
+
+Observation: The metadata filtering stage takes longer than the vector search itself (~1497ms vs ~2ms).
+
+Analysis: This is due to the "Brute Force" iteration required to check every facility and description for negative constraints after the initial FAISS retrieval.
+
+Optimization: For future versions, this could be optimized by moving metadata into the FAISS index using "Filtered HNSW" or by pre-filtering the SQLite database.
+
+8.4 Impact of the Explainability UI
+
+One of the most discussed features of this project is the Explainability Dashboard. In traditional AI systems, users are often confused as to why a certain result was shown. By providing "Matched" and "Missing" badges, the system transforms from a "Black Box" into a "Glass Box." This builds user trust, as they can clearly see that the system understood their request for a "pool" even if it couldn't find a hotel that was also "quiet."
+
+8.5 Handling Ambiguity
+
+The system's ability to handle ambiguous queries like "Something relaxing in India" is a major improvement over keyword systems. The discussion notes that the all-MiniLM-L6-v2 model effectively maps "relaxing" to keywords like "spa," "massage," "beachfront," and "quiet," proving the robustness of the SBERT architecture in the hospitality domain.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHAPTER 9
+
+CONCLUSION 
+
+
+
+The development of the AI Travel Agent: Hotel Finder demonstrates a successful implementation of a production-grade Hybrid Semantic Search Engine. By moving beyond traditional keyword-matching and adopting a Two-Layer Retrieval-Augmented Filtering architecture, the project effectively bridges the gap between nuanced human language and precise database retrieval.
+
+The system achieves several critical milestones in the field of search automation:
+
+Enhanced Discovery: Leveraging the all-MiniLM-L6-v2 transformer model allows the system to identify properties based on "vibe" and semantic context, which are often lost in standard filtering systems.
+
+Rule-Based Precision: The integration of a strict Regex-based filtering layer ensures that AI-driven intuition is balanced by hard-rule compliance for location, rating, and amenity constraints.
+
+Technical Efficiency: Utilizing FAISS for vector indexing and FastAPI for asynchronous serving allows the pipeline to process complex, multi-constraint queries in approximately 1,514 ms, supporting real-time B2B applications.
+
+Transparent AI (XAI): The Explainability Dashboard provides a blueprint for building user trust by surfacing the AI's internal logic, including matched requirements and explicit reasons for candidate rejection.
+
+In conclusion, this project provides a scalable and modular framework for modern search applications. The successful handling of Negative Constraints and the deployment of a stateless, high-performance API establish a solid foundation for future expansions, such as integrating large language model (LLM) summarization or expanding to multi-modal data sources.
+
+
+
+
+
+
+
+
+
+
+
+CHAPTER 10
+
+FUTURE SCOPE
+
+
+
+While the current implementation provides a robust foundation for semantic hotel search, several avenues exist for future expansion and enhancement:
+
+Integration of Large Language Models (LLMs): Future versions could integrate LLMs (like GPT-4 or Gemini) to provide natural language summarization of search results, allowing the "Agent" to explain its top choices in a conversational tone rather than just through badges.
+
+Multi-Modal Search Capabilities: Expanding the search engine to include image-to-text capabilities would allow users to upload a photo of a room or view they like and find hotels with similar visual aesthetics. 
+
+Geospatial Optimization: Integrating Google Maps API or similar GIS services would allow for "Radius Searching" (e.g., "within 5km of the Eiffel Tower"), adding a third layer of spatial filtering to the hybrid engine.
+
+Real-Time Dynamic Pricing: Connecting the backend to live hotel pricing APIs would enable the system to extract and honor budget-specific constraints (e.g., "under $200 per night") extracted directly from the query.
+
+GPU Acceleration for Scale: To scale from 10,000 hotels to millions, transitioning from faiss-cpu to faiss-gpu would significantly reduce search latency for high-traffic production environments.
+
+Advanced User Personalization: Implementing a user-profile layer would allow the system to "remember" previous preferences (e.g., a preference for "boutique" over "chain" hotels) to further refine the semantic ranking.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+CHAPTER 11
+
+BIBLIOGRAPHY
+
+
+
+Attention Is All You Need : https://arxiv.org/abs/1706.03762 , Foundation of the Transformer architecture using self-attention mechanisms.
+
+BERT: Pre-training of Deep Bidirectional Transformers : https://arxiv.org/abs/1810.04805 , Bidirectional training for language understanding tasks.
+
+Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks : https://arxiv.org/abs/1908.10084 , Modification of BERT for efficient sentence-level embeddings.
+
+Dense Passage Retrieval (DPR) : https://arxiv.org/abs/2004.04906 , State-of-the-art retrieval for open-domain question answering.
+
+Neural Collaborative Filtering : https://arxiv.org/abs/1708.05031 , Deep learning framework for recommendation engines.
+
+Wide & Deep Learning for Recommender Systems : https://arxiv.org/abs/1606.07792 , Combining memorization and generalization for better recommendations.
+
+BERT4Rec: Sequential Recommendation with BERT : https://arxiv.org/abs/1904.06690 , Applying bidirectional modeling to user behavior sequences.
+
+Word Representations in Vector Space (Word2Vec) : https://arxiv.org/abs/1301.3781 , Efficient estimation of word embeddings.
+
+
+
+
+

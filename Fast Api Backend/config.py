@@ -9,6 +9,8 @@ API_VERSION = "1.0.0"
 
 # --- Data Settings ---
 DATA_PATH = "data/hotels.csv"
+DB_PATH = "data/hotels.db"
+FAISS_INDEX_PATH = "data/hotel_vectors.faiss"
 SAMPLE_SIZE = 10_000
 RANDOM_SEED = 42
 
